@@ -47,14 +47,21 @@ public class CompanyController {
 
     @PutMapping
     public Company updateCompany(@RequestBody Company updatedCompany) {
-      return companies.stream()
-              .filter(company -> company.id().equals(updatedCompany.id()))
-              .findFirst()
-              .map(company -> {
-                  companies.remove(company);
-                  companies.add(updatedCompany);
-                  return updatedCompany;
-              })
-              .orElse(null);
+        return companies.stream()
+                .filter(company -> company.id().equals(updatedCompany.id()))
+                .findFirst()
+                .map(company -> {
+                    companies.remove(company);
+                    companies.add(updatedCompany);
+                    return updatedCompany;
+                })
+                .orElse(null);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCompany( @PathVariable String id) {
+        companies.removeIf(company -> company.id().toString().equals(id));
     }
 }
+

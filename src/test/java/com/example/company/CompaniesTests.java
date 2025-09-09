@@ -93,11 +93,21 @@ public class CompaniesTests {
                 """;
         companyController.createCompany(new Company(null, "Spring"));
         Company expect = new Company(1, "Java");
-        MockHttpServletRequestBuilder request = put("/companies" )
+        MockHttpServletRequestBuilder request = put("/companies")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(requestBody);
         mockMvc.perform(request)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value(expect.name()));
+    }
+
+    @Test
+    void should_return_isNoContent_when_delete_employee_by_id() throws Exception {
+        Company company = new Company(null, "Spring");
+        Company expect = companyController.createCompany(company);
+        MockHttpServletRequestBuilder request = delete("/companies/" + expect.id())
+                .contentType(MediaType.APPLICATION_JSON);
+        mockMvc.perform(request)
+                .andExpect(status().isNoContent());
     }
 }
