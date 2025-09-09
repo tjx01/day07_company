@@ -29,11 +29,6 @@ public class CompanyController {
                 .orElse(null);
     }
 
-    public void clear() {
-        companies.clear();
-        id = 0;
-    }
-
     @GetMapping
     public List<Company> getAllCompanies(@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer pageSize
     ) {
@@ -62,6 +57,11 @@ public class CompanyController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteCompany( @PathVariable String id) {
         companies.removeIf(company -> company.id().toString().equals(id));
+    }
+
+    public void clear() {
+        companies.clear();
+        id = 0;
     }
 }
 
