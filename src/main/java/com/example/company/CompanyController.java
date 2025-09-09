@@ -20,4 +20,17 @@ public class CompanyController {
         companies.add(newCompany);
         return newCompany;
     }
+
+    @GetMapping("/{id}")
+    public Company getCompanyById(@PathVariable int id) {
+        return companies.stream()
+                .filter(company -> company.id() == id)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public void clear() {
+        companies.clear();
+        id = 0;
+    }
 }
