@@ -33,4 +33,9 @@ public class CompanyController {
         companies.clear();
         id = 0;
     }
+
+    @GetMapping
+    public List<Company> getAllCompanies() {
+        return companies;
+    }
 }

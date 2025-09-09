@@ -56,4 +56,18 @@ public class CompaniesTests {
                 .andExpect(jsonPath("$.name").value(expect.name()));
 
     }
+
+    @Test
+    void should_return_companies_when_list() throws Exception {
+        Company company1 = new Company(null, "Spring");
+        Company company2 = new Company(null, "Java");
+        companyController.createCompany(company1);
+        companyController.createCompany(company2);
+        MockHttpServletRequestBuilder request = get("/companies")
+                .contentType(MediaType.APPLICATION_JSON);
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
+
+    }
 }
