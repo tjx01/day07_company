@@ -35,7 +35,13 @@ public class CompanyController {
     }
 
     @GetMapping
-    public List<Company> getAllCompanies() {
-        return companies;
+    public List<Company> getAllCompanies(@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer pageSize
+    ) {
+        if (page == null || pageSize == null) {
+            return companies;
+        }
+        int fromIndex = (page - 1) * pageSize;
+        int toIndex = Math.min(fromIndex + pageSize, companies.size());
+        return companies.subList(fromIndex, toIndex);
     }
 }

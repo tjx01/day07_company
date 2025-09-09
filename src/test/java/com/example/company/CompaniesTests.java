@@ -70,4 +70,17 @@ public class CompaniesTests {
                 .andExpect(jsonPath("$.length()").value(2));
 
     }
+
+    @Test
+    void should_return_list_when_get_companies_by_page_and_page_size() throws Exception {
+        for (int i = 0; i < 10; i++) {
+            companyController.createCompany(new Company(null, "Company" + i));
+        }
+
+        MockHttpServletRequestBuilder request = get("/companies?page=1&pageSize=5")
+                .contentType(MediaType.APPLICATION_JSON);
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(5));
+    }
 }
