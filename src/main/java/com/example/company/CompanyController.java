@@ -44,4 +44,17 @@ public class CompanyController {
         int toIndex = Math.min(fromIndex + pageSize, companies.size());
         return companies.subList(fromIndex, toIndex);
     }
+
+    @PutMapping
+    public Company updateCompany(@RequestBody Company updatedCompany) {
+      return companies.stream()
+              .filter(company -> company.id().equals(updatedCompany.id()))
+              .findFirst()
+              .map(company -> {
+                  companies.remove(company);
+                  companies.add(updatedCompany);
+                  return updatedCompany;
+              })
+              .orElse(null);
+    }
 }
